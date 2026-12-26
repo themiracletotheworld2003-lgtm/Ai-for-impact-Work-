@@ -55,7 +55,6 @@ export const ShopPage: React.FC<ShopPageProps> = ({
   return (
     <div className="min-h-screen bg-[#F4EFE3] py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Heading */}
         <div className="flex flex-col gap-6 border-b border-[#26332D]/12 pb-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <p className="text-xs font-medium tracking-wider text-[#8A6826] uppercase">
@@ -93,7 +92,6 @@ export const ShopPage: React.FC<ShopPageProps> = ({
           </div>
         </div>
 
-        {/* Category Filter Tabs */}
         <div
           className="mt-6 flex items-center gap-2 overflow-x-auto pb-2"
           role="tablist"
@@ -107,7 +105,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
             className={`shrink-0 rounded-md px-4 py-2 text-xs font-medium transition-colors whitespace-nowrap min-h-[38px] ${
               selectedCategory === 'all'
                 ? 'bg-[#0C2D22] text-[#F4EFE3]'
-                : 'border border-[#26332D]/15 bg-white text-[#26332D] hover:border-[#0C2D22]/50'
+                : 'border border-[#26332D]/15 bg-white text-[#26332D] hover:border-[#C8A45D]'
             }`}
           >
             All Categories ({SAMPLE_PRODUCTS.length})
@@ -122,7 +120,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
               className={`shrink-0 rounded-md px-4 py-2 text-xs font-medium transition-colors whitespace-nowrap min-h-[38px] ${
                 selectedCategory === cat.id
                   ? 'bg-[#0C2D22] text-[#F4EFE3]'
-                  : 'border border-[#26332D]/15 bg-white text-[#26332D] hover:border-[#0C2D22]/50'
+                  : 'border border-[#26332D]/15 bg-white text-[#26332D] hover:border-[#C8A45D]'
               }`}
             >
               {cat.shortName}
@@ -130,7 +128,6 @@ export const ShopPage: React.FC<ShopPageProps> = ({
           ))}
         </div>
 
-        {/* Results */}
         {filteredProducts.length === 0 ? (
           <div className="mt-12 rounded-xl border border-[#26332D]/12 bg-white p-12 text-center">
             <p className="font-serif-display text-xl text-[#0C2D22]">No matching sample items</p>
@@ -166,7 +163,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
               return (
                 <article
                   key={product.id}
-                  className="flex flex-col overflow-hidden rounded-lg border border-[#26332D]/10 bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C8A45D]/80"
+                  className="flex flex-col overflow-hidden rounded-lg border border-[#26332D]/10 bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C8A45D]"
                 >
                   <div className="aspect-[4/3] w-full overflow-hidden bg-[#EAE4D5]">
                     <SafeImage
@@ -235,7 +232,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
                         onClick={() => handleAdd(product)}
                         className={`flex flex-1 items-center justify-center gap-2 rounded-md px-4 py-2.5 text-xs font-medium transition-colors min-h-[40px] whitespace-nowrap ${
                           isAdded
-                            ? 'bg-[#C8A45D] text-[#071D16]'
+                            ? 'btn-luxury-gold font-semibold'
                             : 'bg-[#0C2D22] text-[#F4EFE3] hover:bg-[#071D16]'
                         }`}
                       >

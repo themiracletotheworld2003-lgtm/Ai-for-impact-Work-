@@ -20,41 +20,13 @@ export const SafeImage: React.FC<SafeImageProps> = ({
 
   if (!src || hasError) {
     const toneStyles: Record<string, { bg: string; iconColor: string; labelColor: string }> = {
-      oil: {
-        bg: 'bg-[#ECE5D3]',
-        iconColor: 'text-[#8A6826]',
-        labelColor: 'text-[#5A471E]',
-      },
-      household: {
-        bg: 'bg-[#E3E7E3]',
-        iconColor: 'text-[#0C2D22]',
-        labelColor: 'text-[#26332D]',
-      },
-      meat: {
-        bg: 'bg-[#EBE4DF]',
-        iconColor: 'text-[#5E3A32]',
-        labelColor: 'text-[#4A302A]',
-      },
-      fish: {
-        bg: 'bg-[#E1E7E7]',
-        iconColor: 'text-[#2A4A52]',
-        labelColor: 'text-[#263B40]',
-      },
-      grains: {
-        bg: 'bg-[#ECE6D8]',
-        iconColor: 'text-[#735A2C]',
-        labelColor: 'text-[#4E3E21]',
-      },
-      produce: {
-        bg: 'bg-[#E3E8E0]',
-        iconColor: 'text-[#1F4A37]',
-        labelColor: 'text-[#0C2D22]',
-      },
-      default: {
-        bg: 'bg-[#EAE4D5]',
-        iconColor: 'text-[#0C2D22]',
-        labelColor: 'text-[#26332D]',
-      },
+      oil: { bg: 'bg-[#ECE5D3]', iconColor: 'text-[#8A6826]', labelColor: 'text-[#5A471E]' },
+      household: { bg: 'bg-[#E3E7E3]', iconColor: 'text-[#0C2D22]', labelColor: 'text-[#26332D]' },
+      meat: { bg: 'bg-[#EBE4DF]', iconColor: 'text-[#5E3A32]', labelColor: 'text-[#4A302A]' },
+      fish: { bg: 'bg-[#E1E7E7]', iconColor: 'text-[#2A4A52]', labelColor: 'text-[#263B40]' },
+      grains: { bg: 'bg-[#ECE6D8]', iconColor: 'text-[#735A2C]', labelColor: 'text-[#4E3E21]' },
+      produce: { bg: 'bg-[#E3E8E0]', iconColor: 'text-[#1F4A37]', labelColor: 'text-[#0C2D22]' },
+      default: { bg: 'bg-[#EAE4D5]', iconColor: 'text-[#0C2D22]', labelColor: 'text-[#26332D]' },
     };
 
     const style = toneStyles[fallbackTone] || toneStyles.default;

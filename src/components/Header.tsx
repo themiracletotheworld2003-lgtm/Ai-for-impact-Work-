@@ -67,7 +67,6 @@ export const Header: React.FC<HeaderProps> = ({
         )}
 
         <div className="mx-auto flex h-[70px] max-w-7xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
-          {/* Zone 1: Luxury emerald & gold brand crest + wordmark */}
           <button
             type="button"
             onClick={() => handleNav('home')}
@@ -77,7 +76,6 @@ export const Header: React.FC<HeaderProps> = ({
             <BrandLogo variant="gold-on-dark" />
           </button>
 
-          {/* Zone 2: 5 crisp single-line navigation links */}
           <nav className="hidden md:flex items-center gap-7" aria-label="Primary navigation">
             {PRIMARY_NAV.map((item) => {
               const isActive = activeRoute === item.route;
@@ -104,7 +102,6 @@ export const Header: React.FC<HeaderProps> = ({
             })}
           </nav>
 
-          {/* Zone 3: Satin gold primary Bag action + mobile trigger */}
           <div className="flex items-center gap-2.5 shrink-0">
             <button
               type="button"
@@ -127,7 +124,6 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
       </header>
 
-      {/* Mobile slide-over navigation drawer in luxury emerald & gold */}
       {mobileOpen && (
         <div className="fixed inset-0 z-50 md:hidden" role="dialog" aria-modal="true" aria-label="Site navigation">
           <div

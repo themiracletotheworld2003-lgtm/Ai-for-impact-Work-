@@ -57,7 +57,6 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
       />
 
       <div className="relative z-10 flex h-full w-full max-w-md flex-col bg-[#F4EFE3] border-l border-[#C8A45D]/40 shadow-2xl">
-        {/* Luxury emerald & gold header */}
         <div className="flex items-center justify-between border-b border-[#C8A45D]/35 bg-[#081F17] px-6 py-5 text-[#F4EFE3]">
           <div>
             <h2 className="font-serif-display text-xl font-semibold text-[#E8CE8E]">
@@ -75,7 +74,6 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
           </button>
         </div>
 
-        {/* Body */}
         {items.length === 0 ? (
           <div className="flex flex-1 flex-col items-center justify-center px-8 text-center">
             <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full border border-[#C8A45D]/55 bg-[#0C2D22]">
@@ -165,7 +163,6 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 ))}
               </ul>
 
-              {/* Delivery Preference */}
               <div className="border-t border-[#1E2B25]/10 pt-5 space-y-3">
                 <p className="text-xs font-semibold tracking-wide text-[#0C2D22] uppercase">
                   Delivery option
@@ -221,7 +218,6 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               </div>
             </div>
 
-            {/* Summary Footer */}
             <div className="border-t border-[#C8A45D]/35 bg-[#081F17] px-6 py-5 text-[#F4EFE3] space-y-3">
               <div className="space-y-1.5 text-xs">
                 <div className="flex justify-between text-[#F4EFE3]/75">

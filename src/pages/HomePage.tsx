@@ -43,7 +43,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectCategory
       <section className="emerald-hero-surface relative overflow-hidden border-b border-[#C8A45D]/35 text-[#F4EFE3]">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 md:py-18 lg:px-8 lg:py-22">
           <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-14">
-            {/* Left Copy */}
             <div className="flex flex-col justify-center lg:col-span-6">
               <p className="text-xs font-medium tracking-[0.22em] text-[#DEC07E] uppercase">
                 Port Harcourt, Nigeria · Procurement &amp; Delivery Concept
@@ -94,7 +93,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectCategory
               </div>
             </div>
 
-            {/* Right Visual framed with double-feel satin gold border */}
             <div className="lg:col-span-6">
               <div className="relative h-72 sm:h-96 lg:h-full lg:min-h-[440px] w-full overflow-hidden rounded-xl border border-[#C8A45D]/45 bg-[#071D16] p-1.5">
                 <div className="relative h-full w-full overflow-hidden rounded-lg">
@@ -113,7 +111,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectCategory
             </div>
           </div>
 
-          {/* 2. Three Central Promises Strip */}
           <div className="mt-14 grid grid-cols-1 gap-6 border-t border-[#C8A45D]/30 pt-10 sm:grid-cols-3 sm:gap-8">
             <div>
               <p className="text-xs font-medium text-[#DEC07E] tracking-[0.18em] uppercase">01 · Convenience</p>
@@ -266,9 +263,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectCategory
               </button>
             </div>
 
-            {/* Interactive Verification Card Preview */}
             <div className="lg:col-span-7">
-              <div className="overflow-hidden rounded-xl border border-[#F4EFE3]/15 bg-[#F4EFE3] text-[#26332D]">
+              <div className="overflow-hidden rounded-xl border border-[#C8A45D]/40 bg-[#F4EFE3] text-[#26332D]">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#26332D]/12 bg-white px-5 py-4 sm:px-6">
                   <div>
                     <h3 className="font-serif-display text-lg font-semibold text-[#0C2D22]">
@@ -395,7 +391,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectCategory
 
           <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
             {EIGHT_STEP_OVERVIEW.map((item) => (
-              <div key={item.step} className="border-t border-[#26332D]/15 pt-5">
+              <div key={item.step} className="border-t border-[#C8A45D]/40 pt-5">
                 <span className="font-mono text-xs font-medium text-[#8A6826] tabular-nums">
                   {item.step}
                 </span>
@@ -414,7 +410,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectCategory
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-6">
-              <div className="aspect-[16/10] w-full overflow-hidden rounded-xl border border-[#26332D]/10 bg-[#EAE4D5]">
+              <div className="aspect-[16/10] w-full overflow-hidden rounded-xl border border-[#C8A45D]/35 bg-[#EAE4D5]">
                 <SafeImage
                   src={BRAND_IMAGES.freshpack}
                   alt="Organized grocery packaging with sealed clear food-grade containers, kraft produce bags, forest green insulated cooler box, and canvas tote bags"
@@ -479,7 +475,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectCategory
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
-            <div className="rounded-xl border border-[#26332D]/12 bg-white p-7">
+            <div className="rounded-xl border border-[#C8A45D]/35 bg-white p-7">
               <div className="flex items-center justify-between">
                 <h3 className="font-serif-display text-2xl font-semibold text-[#0C2D22]">
                   Scheduled Batch Delivery

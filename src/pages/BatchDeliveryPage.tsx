@@ -31,15 +31,14 @@ export const BatchDeliveryPage: React.FC<BatchDeliveryPageProps> = ({ onNavigate
           </p>
         </div>
 
-        {/* Two delivery options interactive toggle */}
         <section className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
           <button
             type="button"
             onClick={() => setSelectedMode('scheduled')}
             className={`rounded-xl border p-7 text-left transition-all ${
               selectedMode === 'scheduled'
-                ? 'border-[#0C2D22] bg-[#0C2D22] text-[#F4EFE3]'
-                : 'border-[#26332D]/12 bg-white text-[#26332D] hover:border-[#0C2D22]/50'
+                ? 'border-[#C8A45D] bg-[#0C2D22] text-[#F4EFE3]'
+                : 'border-[#26332D]/12 bg-white text-[#26332D] hover:border-[#C8A45D]'
             }`}
           >
             <div className="flex items-center justify-between">
@@ -54,19 +53,11 @@ export const BatchDeliveryPage: React.FC<BatchDeliveryPageProps> = ({ onNavigate
             <h2 className="mt-3 font-serif-display text-2xl font-semibold">
               Scheduled Delivery (Batch Route)
             </h2>
-            <p
-              className={`mt-2 text-sm leading-relaxed ${
-                selectedMode === 'scheduled' ? 'text-[#F4EFE3]/80' : 'text-[#54635C]'
-              }`}
-            >
+            <p className={`mt-2 text-sm leading-relaxed ${selectedMode === 'scheduled' ? 'text-[#F4EFE3]/80' : 'text-[#54635C]'}`}>
               Select a scheduled window. Orders heading to nearby areas are grouped so
               procurement, packing, and rider dispatch happen in a coordinated sequence.
             </p>
-            <p
-              className={`mt-4 text-xs ${
-                selectedMode === 'scheduled' ? 'text-[#DEC07E]' : 'text-[#8A6826]'
-              }`}
-            >
+            <p className={`mt-4 text-xs ${selectedMode === 'scheduled' ? 'text-[#DEC07E]' : 'text-[#8A6826]'}`}>
               May offer lower delivery costs (no specific saving promised)
             </p>
           </button>
@@ -76,16 +67,12 @@ export const BatchDeliveryPage: React.FC<BatchDeliveryPageProps> = ({ onNavigate
             onClick={() => setSelectedMode('on-demand')}
             className={`rounded-xl border p-7 text-left transition-all ${
               selectedMode === 'on-demand'
-                ? 'border-[#0C2D22] bg-[#0C2D22] text-[#F4EFE3]'
-                : 'border-[#26332D]/12 bg-white text-[#26332D] hover:border-[#0C2D22]/50'
+                ? 'border-[#C8A45D] bg-[#0C2D22] text-[#F4EFE3]'
+                : 'border-[#26332D]/12 bg-white text-[#26332D] hover:border-[#C8A45D]'
             }`}
           >
             <div className="flex items-center justify-between">
-              <span
-                className={`text-xs font-medium tracking-wider uppercase ${
-                  selectedMode === 'on-demand' ? 'text-[#DEC07E]' : 'text-[#8A6826]'
-                }`}
-              >
+              <span className={`text-xs font-medium tracking-wider uppercase ${selectedMode === 'on-demand' ? 'text-[#DEC07E]' : 'text-[#8A6826]'}`}>
                 Option 02 · Direct Trip
               </span>
               <Clock
@@ -94,25 +81,16 @@ export const BatchDeliveryPage: React.FC<BatchDeliveryPageProps> = ({ onNavigate
               />
             </div>
             <h2 className="mt-3 font-serif-display text-2xl font-semibold">On-Demand Delivery</h2>
-            <p
-              className={`mt-2 text-sm leading-relaxed ${
-                selectedMode === 'on-demand' ? 'text-[#F4EFE3]/80' : 'text-[#54635C]'
-              }`}
-            >
+            <p className={`mt-2 text-sm leading-relaxed ${selectedMode === 'on-demand' ? 'text-[#F4EFE3]/80' : 'text-[#54635C]'}`}>
               A direct individual rider dispatch option outside a scheduled batch window, intended
               for urgent household needs when riders are available.
             </p>
-            <p
-              className={`mt-4 text-xs ${
-                selectedMode === 'on-demand' ? 'text-[#F4EFE3]/75' : 'text-[#54635C]'
-              }`}
-            >
+            <p className={`mt-4 text-xs ${selectedMode === 'on-demand' ? 'text-[#F4EFE3]/75' : 'text-[#54635C]'}`}>
               Subject to availability · Standard illustrative distance bands
             </p>
           </button>
         </section>
 
-        {/* Illustrative Route Grouping Visual */}
         <section className="mt-12 rounded-xl border border-[#26332D]/12 bg-white p-6 sm:p-8">
           <div className="flex flex-col gap-2 border-b border-[#26332D]/10 pb-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
@@ -189,7 +167,6 @@ export const BatchDeliveryPage: React.FC<BatchDeliveryPageProps> = ({ onNavigate
           )}
         </section>
 
-        {/* Illustrative distance fee table from PRD */}
         <section className="mt-10 overflow-hidden rounded-xl border border-[#26332D]/12 bg-white">
           <div className="border-b border-[#26332D]/10 px-6 py-4 sm:px-8">
             <h2 className="font-serif-display text-xl font-semibold text-[#0C2D22]">
@@ -230,7 +207,7 @@ export const BatchDeliveryPage: React.FC<BatchDeliveryPageProps> = ({ onNavigate
           <button
             type="button"
             onClick={() => onNavigate('shop')}
-            className="inline-flex items-center gap-2 rounded-md bg-[#0C2D22] px-5 py-3 text-sm font-medium text-[#F4EFE3] hover:bg-[#071D16] transition-colors"
+            className="btn-luxury-gold inline-flex items-center gap-2 rounded-md px-5 py-3 text-sm font-semibold transition-all"
           >
             <span>Try Ordering Demo</span>
             <ArrowRight className="h-4 w-4" />

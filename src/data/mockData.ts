@@ -16,7 +16,7 @@ export const BRAND_IMAGES = {
 
 export const WHATSAPP_NUMBER = '07031606775';
 export const WHATSAPP_BASE_URL = 'https://wa.me/2347031606775';
-export const DEPOSIT_RATE = 0.5; // Illustrative prototype assumption (50%)
+export const DEPOSIT_RATE = 0.5;
 
 export function formatNaira(amount: number): string {
   return `₦${Math.round(amount).toLocaleString('en-NG')}`;
@@ -101,7 +101,6 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
 ];
 
 export const SAMPLE_PRODUCTS: Product[] = [
-  // Meat & Poultry
   {
     id: 'mp-chicken-whole',
     name: 'Fresh Dressed Chicken (Cut)',
@@ -141,7 +140,6 @@ export const SAMPLE_PRODUCTS: Product[] = [
     image: BRAND_IMAGES.meat,
     visualTone: 'meat',
   },
-  // Fish & Seafood
   {
     id: 'fs-fresh-fish',
     name: 'Fresh Croaker / Table Fish',
@@ -181,7 +179,6 @@ export const SAMPLE_PRODUCTS: Product[] = [
     image: BRAND_IMAGES.fish,
     visualTone: 'fish',
   },
-  // Grains & Foodstuff
   {
     id: 'gf-rice-5kg',
     name: 'Long-Grain Parboiled Rice',
@@ -234,7 +231,6 @@ export const SAMPLE_PRODUCTS: Product[] = [
     image: BRAND_IMAGES.grains,
     visualTone: 'grains',
   },
-  // Vegetables & Produce
   {
     id: 'vp-tomatoes',
     name: 'Fresh Plum Tomatoes',
@@ -287,7 +283,6 @@ export const SAMPLE_PRODUCTS: Product[] = [
     image: BRAND_IMAGES.produce,
     visualTone: 'produce',
   },
-  // Cooking Ingredients
   {
     id: 'ci-palm-oil',
     name: 'Unrefined Red Palm Oil',
@@ -324,7 +319,6 @@ export const SAMPLE_PRODUCTS: Product[] = [
     description: 'Pantry seasoning essentials grouped neatly in a sealed dry pouch.',
     visualTone: 'oil',
   },
-  // Household Essentials
   {
     id: 'he-dish-liquid',
     name: 'Dishwashing Liquid',
@@ -363,7 +357,6 @@ export const SAMPLE_PRODUCTS: Product[] = [
   },
 ];
 
-// Exact sample verification record specified by PRD Section 5.1
 export const TRUSTCHECK_SAMPLE_ITEMS: TrustCheckRecordItem[] = [
   {
     id: 'tc-chicken',
@@ -454,115 +447,28 @@ export const FRESHPACK_SPECIFICATIONS = [
 ];
 
 export const CUSTOMER_JOURNEY_STAGES = [
-  {
-    stage: 1,
-    title: 'Discover',
-    shortDesc: 'Visit the website and choose the grocery catalogue or custom shopping list.',
-    phase: 'Order Entry',
-  },
-  {
-    stage: 2,
-    title: 'Build order',
-    shortDesc: 'Select items, quantities, special notes, and delivery preference.',
-    phase: 'Order Entry',
-  },
-  {
-    stage: 3,
-    title: 'Estimate',
-    shortDesc: 'Review indicative grocery cost, procurement service fee, and delivery estimate.',
-    phase: 'Estimate & Deposit',
-  },
-  {
-    stage: 4,
-    title: 'Deposit',
-    shortDesc: 'Simulate payment of an illustrative 50% deposit to initiate procurement.',
-    phase: 'Estimate & Deposit',
-  },
-  {
-    stage: 5,
-    title: 'Procure',
-    shortDesc: 'Faith Line coordinates purchases through existing local vendors rather than holding large inventory.',
-    phase: 'Sourcing & Checks',
-  },
-  {
-    stage: 6,
-    title: 'FL TrustCheck',
-    shortDesc: 'Weight-sensitive items are weighed digitally; condition, photographs, and actual prices are recorded.',
-    phase: 'Sourcing & Checks',
-  },
-  {
-    stage: 7,
-    title: 'Approve',
-    shortDesc: 'Customer reviews the final verified order summary and approves before fulfilment.',
-    phase: 'Approval & Settlement',
-  },
-  {
-    stage: 8,
-    title: 'Balance',
-    shortDesc: 'Simulate settlement of the remaining balance based on the approved final total.',
-    phase: 'Approval & Settlement',
-  },
-  {
-    stage: 9,
-    title: 'FL FreshPack',
-    shortDesc: 'Items are sorted and sealed by grocery type with dry-goods and cold-box separation.',
-    phase: 'Packaging & Dispatch',
-  },
-  {
-    stage: 10,
-    title: 'Dispatch',
-    shortDesc: 'Assign a simulated rider route — either on-demand or grouped neighbourhood batch delivery.',
-    phase: 'Packaging & Dispatch',
-  },
-  {
-    stage: 11,
-    title: 'Complete',
-    shortDesc: 'Display simulated delivery confirmation and proof of delivery summary.',
-    phase: 'Delivery Complete',
-  },
+  { stage: 1, title: 'Discover', shortDesc: 'Visit the website and choose the grocery catalogue or custom shopping list.', phase: 'Order Entry' },
+  { stage: 2, title: 'Build order', shortDesc: 'Select items, quantities, special notes, and delivery preference.', phase: 'Order Entry' },
+  { stage: 3, title: 'Estimate', shortDesc: 'Review indicative grocery cost, procurement service fee, and delivery estimate.', phase: 'Estimate & Deposit' },
+  { stage: 4, title: 'Deposit', shortDesc: 'Simulate payment of an illustrative 50% deposit to initiate procurement.', phase: 'Estimate & Deposit' },
+  { stage: 5, title: 'Procure', shortDesc: 'Faith Line coordinates purchases through existing local vendors rather than holding large inventory.', phase: 'Sourcing & Checks' },
+  { stage: 6, title: 'FL TrustCheck', shortDesc: 'Weight-sensitive items are weighed digitally; condition, photographs, and actual prices are recorded.', phase: 'Sourcing & Checks' },
+  { stage: 7, title: 'Approve', shortDesc: 'Customer reviews the final verified order summary and approves before fulfilment.', phase: 'Approval & Settlement' },
+  { stage: 8, title: 'Balance', shortDesc: 'Simulate settlement of the remaining balance based on the approved final total.', phase: 'Approval & Settlement' },
+  { stage: 9, title: 'FL FreshPack', shortDesc: 'Items are sorted and sealed by grocery type with dry-goods and cold-box separation.', phase: 'Packaging & Dispatch' },
+  { stage: 10, title: 'Dispatch', shortDesc: 'Assign a simulated rider route — either on-demand or grouped neighbourhood batch delivery.', phase: 'Packaging & Dispatch' },
+  { stage: 11, title: 'Complete', shortDesc: 'Display simulated delivery confirmation and proof of delivery summary.', phase: 'Delivery Complete' },
 ];
 
 export const EIGHT_STEP_OVERVIEW = [
-  {
-    step: '01',
-    title: 'Browse groceries or submit a shopping list',
-    detail: 'Pick sample items from the catalogue or enter your own list with units and notes.',
-  },
-  {
-    step: '02',
-    title: 'Review the estimated order',
-    detail: 'See indicative grocery cost, tiered service fee, and distance-based delivery estimate separately.',
-  },
-  {
-    step: '03',
-    title: 'Make the proposed deposit',
-    detail: 'A deposit initiates sourcing. This prototype demonstrates an illustrative 50% deposit assumption.',
-  },
-  {
-    step: '04',
-    title: 'Faith Line coordinates procurement',
-    detail: 'Purchases are coordinated through existing vendors to support freshness and flexibility.',
-  },
-  {
-    step: '05',
-    title: 'FL TrustCheck verifies the products',
-    detail: 'Products are digitally weighed, visually inspected, photographed, and logged with actual prices.',
-  },
-  {
-    step: '06',
-    title: 'Customer reviews and approves the final order',
-    detail: 'You see requested versus verified quantities before approving and settling the balance.',
-  },
-  {
-    step: '07',
-    title: 'FL FreshPack prepares the groceries',
-    detail: 'Meat, fish, produce, grains, and household goods are separated and packed appropriately.',
-  },
-  {
-    step: '08',
-    title: 'Biker dispatch delivers the order',
-    detail: 'Dispatched via on-demand rider or scheduled neighbourhood batch delivery route.',
-  },
+  { step: '01', title: 'Browse groceries or submit a shopping list', detail: 'Pick sample items from the catalogue or enter your own list with units and notes.' },
+  { step: '02', title: 'Review the estimated order', detail: 'See indicative grocery cost, tiered service fee, and distance-based delivery estimate separately.' },
+  { step: '03', title: 'Make the proposed deposit', detail: 'A deposit initiates sourcing. This prototype demonstrates an illustrative 50% deposit assumption.' },
+  { step: '04', title: 'Faith Line coordinates procurement', detail: 'Purchases are coordinated through existing vendors to support freshness and flexibility.' },
+  { step: '05', title: 'FL TrustCheck verifies the products', detail: 'Products are digitally weighed, visually inspected, photographed, and logged with actual prices.' },
+  { step: '06', title: 'Customer reviews and approves the final order', detail: 'You see requested versus verified quantities before approving and settling the balance.' },
+  { step: '07', title: 'FL FreshPack prepares the groceries', detail: 'Meat, fish, produce, grains, and household goods are separated and packed appropriately.' },
+  { step: '08', title: 'Biker dispatch delivers the order', detail: 'Dispatched via on-demand rider or scheduled neighbourhood batch delivery route.' },
 ];
 
 export const ILLUSTRATIVE_BATCH_GROUPS = [

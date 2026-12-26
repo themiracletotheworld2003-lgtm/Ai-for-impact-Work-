@@ -45,7 +45,7 @@ export const FreshPackPage: React.FC<FreshPackPageProps> = ({ onNavigate }) => {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="aspect-[16/10] w-full overflow-hidden rounded-xl border border-[#26332D]/12 bg-[#EAE4D5]">
+            <div className="aspect-[16/10] w-full overflow-hidden rounded-xl border border-[#C8A45D]/40 bg-[#EAE4D5]">
               <SafeImage
                 src={BRAND_IMAGES.freshpack}
                 alt="Clean grocery packing station with food-grade containers, kraft bags, insulated cooler box, and deep forest green tote bags"
@@ -59,7 +59,6 @@ export const FreshPackPage: React.FC<FreshPackPageProps> = ({ onNavigate }) => {
           </div>
         </div>
 
-        {/* Category-specific packaging table */}
         <section className="mt-14 overflow-hidden rounded-xl border border-[#26332D]/12 bg-white">
           <div className="border-b border-[#26332D]/10 px-6 py-5 sm:px-8">
             <h2 className="font-serif-display text-2xl font-semibold text-[#0C2D22]">
@@ -98,7 +97,6 @@ export const FreshPackPage: React.FC<FreshPackPageProps> = ({ onNavigate }) => {
           </div>
         </section>
 
-        {/* Handling Model Principles */}
         <section className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
           <div className="rounded-xl border border-[#26332D]/12 bg-white p-7">
             <PackageCheck className="h-5 w-5 text-[#C8A45D]" aria-hidden="true" />
@@ -132,7 +130,6 @@ export const FreshPackPage: React.FC<FreshPackPageProps> = ({ onNavigate }) => {
           </div>
         </section>
 
-        {/* Prototype disclaimer */}
         <p className="mt-10 text-xs text-[#54635C] text-center">
           Conceptual handling specification for competition demonstration. Faith Line Groceries does
           not currently operate a live warehouse, cold-chain facility, or packaging centre.

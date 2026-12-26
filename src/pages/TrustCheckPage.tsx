@@ -39,7 +39,7 @@ export const TrustCheckPage: React.FC<TrustCheckPageProps> = ({ onNavigate }) =>
     0
   );
   const serviceFee = calculateProcurementFee(verifiedSubtotal);
-  const deliveryFee = 1000; // Illustrative 0–5 km band
+  const deliveryFee = 1000;
   const verifiedGrandTotal = verifiedSubtotal + serviceFee + deliveryFee;
   const illustrativeDeposit = Math.round(
     (requestedSubtotal + calculateProcurementFee(requestedSubtotal) + deliveryFee) * DEPOSIT_RATE
@@ -49,7 +49,6 @@ export const TrustCheckPage: React.FC<TrustCheckPageProps> = ({ onNavigate }) =>
   return (
     <div className="min-h-screen bg-[#F4EFE3] py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Hero intro */}
         <div className="max-w-3xl">
           <p className="text-xs font-medium tracking-wider text-[#8A6826] uppercase">
             Signature Innovation · Centrepiece Verification Concept
@@ -65,7 +64,6 @@ export const TrustCheckPage: React.FC<TrustCheckPageProps> = ({ onNavigate }) =>
           </p>
         </div>
 
-        {/* 6-Step TrustCheck Workflow */}
         <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6">
           {[
             { num: '01', label: 'Order Placed', desc: 'Customer submits catalogue items or list.' },
@@ -75,10 +73,7 @@ export const TrustCheckPage: React.FC<TrustCheckPageProps> = ({ onNavigate }) =>
             { num: '05', label: 'Recorded', desc: 'Photos, weights & actual prices logged.' },
             { num: '06', label: 'Approved', desc: 'Customer approves before fulfilment.' },
           ].map((step) => (
-            <div
-              key={step.num}
-              className="rounded-lg border border-[#26332D]/12 bg-white p-4"
-            >
+            <div key={step.num} className="rounded-lg border border-[#26332D]/12 bg-white p-4">
               <span className="font-mono text-xs font-medium text-[#8A6826] tabular-nums">
                 {step.num}
               </span>
@@ -88,7 +83,6 @@ export const TrustCheckPage: React.FC<TrustCheckPageProps> = ({ onNavigate }) =>
           ))}
         </div>
 
-        {/* Interactive Sample Verification Record */}
         <section className="mt-12 overflow-hidden rounded-xl border border-[#C8A45D]/40 bg-white shadow-sm">
           <div className="emerald-hero-surface flex flex-col gap-4 border-b border-[#C8A45D]/35 px-6 py-6 text-[#F4EFE3] sm:flex-row sm:items-center sm:justify-between sm:px-8">
             <div>
@@ -113,7 +107,6 @@ export const TrustCheckPage: React.FC<TrustCheckPageProps> = ({ onNavigate }) =>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12">
-            {/* Table list */}
             <div className="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-[#26332D]/12">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm">
@@ -165,7 +158,6 @@ export const TrustCheckPage: React.FC<TrustCheckPageProps> = ({ onNavigate }) =>
                 </table>
               </div>
 
-              {/* Financial reconciliation strip */}
               <div className="border-t border-[#26332D]/10 bg-[#F4EFE3]/50 px-6 py-5 space-y-2 text-sm">
                 <div className="flex justify-between text-[#54635C]">
                   <span>Estimated grocery total (requested weights)</span>
@@ -198,7 +190,6 @@ export const TrustCheckPage: React.FC<TrustCheckPageProps> = ({ onNavigate }) =>
               </div>
             </div>
 
-            {/* Selected Item Inspection Detail */}
             <div className="lg:col-span-5 p-6 sm:p-7 flex flex-col justify-between bg-white">
               <div>
                 <p className="text-xs font-medium tracking-wider text-[#8A6826] uppercase">
@@ -242,7 +233,6 @@ export const TrustCheckPage: React.FC<TrustCheckPageProps> = ({ onNavigate }) =>
                 </dl>
               </div>
 
-              {/* Approval actions */}
               <div className="mt-6 border-t border-[#26332D]/10 pt-5 space-y-3">
                 {approvalState === 'approved' && (
                   <div className="flex items-start gap-2 rounded-md border border-[#0C2D22]/20 bg-[#F4EFE3] p-3 text-xs text-[#0C2D22]">
@@ -267,7 +257,7 @@ export const TrustCheckPage: React.FC<TrustCheckPageProps> = ({ onNavigate }) =>
                   <button
                     type="button"
                     onClick={() => setApprovalState('approved')}
-                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-md bg-[#0C2D22] px-4 py-2.5 text-xs font-medium text-[#F4EFE3] hover:bg-[#071D16] transition-colors min-h-[40px]"
+                    className="btn-luxury-gold inline-flex flex-1 items-center justify-center gap-1.5 rounded-md px-4 py-2.5 text-xs font-semibold transition-all min-h-[40px]"
                   >
                     <Check className="h-3.5 w-3.5" />
                     <span>Approve Final Order</span>
@@ -285,7 +275,6 @@ export const TrustCheckPage: React.FC<TrustCheckPageProps> = ({ onNavigate }) =>
           </div>
         </section>
 
-        {/* Scope & honesty disclaimer */}
         <div className="mt-8 rounded-lg border border-[#26332D]/12 bg-white p-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="max-w-2xl">
             <h3 className="text-sm font-semibold text-[#0C2D22]">Important clarification</h3>

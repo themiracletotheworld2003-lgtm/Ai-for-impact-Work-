@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   CartItem,
   CategoryId,
@@ -31,20 +31,30 @@ export default function App() {
   const [distanceBand, setDistanceBand] = useState<DistanceBand>('0-5');
   const [customOrderSeed, setCustomOrderSeed] = useState<SubmittedCustomOrder | null>(null);
 
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'auto' });
-  }, [activeRoute]);
+  const cartCount = useMemo(
+    () => cartItems.reduce((sum, entry) => sum + entry.quantity, 0),
+    [cartItems]
+  );
 
   const handleNavigate = (route: PageRoute) => {
     setActiveRoute(route);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleSelectCategoryFromHome = (category: CategoryId) => {
+    setSelectedCategory(category);
+    setActiveRoute('shop');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleAddToCart = (product: Product, quantity: number) => {
     setCartItems((prev) => {
-      const existing = prev.find((i) => i.product.id === product.id);
+      const existing = prev.find((item) => item.product.id === product.id);
       if (existing) {
-        return prev.map((i) =>
-          i.product.id === product.id ? { ...i, quantity: i.quantity + quantity } : i
+        return prev.map((item) =>
+          item.product.id === product.id
+            ? { ...item, quantity: item.quantity + quantity }
+            : item
         );
       }
       return [...prev, { product, quantity }];
@@ -54,13 +64,17 @@ export default function App() {
   const handleUpdateQty = (productId: string, delta: number) => {
     setCartItems((prev) =>
       prev
-        .map((i) => (i.product.id === productId ? { ...i, quantity: i.quantity + delta } : i))
-        .filter((i) => i.quantity > 0)
+        .map((item) =>
+          item.product.id === productId
+            ? { ...item, quantity: item.quantity + delta }
+            : item
+        )
+        .filter((item) => item.quantity > 0)
     );
   };
 
   const handleRemoveItem = (productId: string) => {
-    setCartItems((prev) => prev.filter((i) => i.product.id !== productId));
+    setCartItems((prev) => prev.filter((item) => item.product.id !== productId));
   };
 
   const handleClearCart = () => {
@@ -72,12 +86,11 @@ export default function App() {
     setCustomOrderSeed(order);
     setDeliveryMethod(order.deliveryMethod);
     setActiveRoute('checkout');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const cartCount = cartItems.reduce((sum, i) => sum + i.quantity, 0);
-
   return (
-    <div className="flex min-h-screen flex-col bg-[#F4EFE3] text-[#26332D]">
+    <div className="flex min-h-screen flex-col bg-[#F4EFE3] text-[#1E2B25]">
       <Header
         activeRoute={activeRoute}
         onNavigate={handleNavigate}
@@ -89,7 +102,7 @@ export default function App() {
         {activeRoute === 'home' && (
           <HomePage
             onNavigate={handleNavigate}
-            onSelectCategory={setSelectedCategory}
+            onSelectCategory={handleSelectCategoryFromHome}
           />
         )}
         {activeRoute === 'shop' && (
@@ -118,18 +131,16 @@ export default function App() {
         {activeRoute === 'batch-delivery' && (
           <BatchDeliveryPage onNavigate={handleNavigate} />
         )}
-        {activeRoute === 'about' && (
-          <AboutPage onNavigate={handleNavigate} />
-        )}
+        {activeRoute === 'about' && <AboutPage onNavigate={handleNavigate} />}
         {activeRoute === 'contact' && <ContactPage />}
         {activeRoute === 'checkout' && (
           <CheckoutPage
             items={cartItems}
-            customOrderSeed={customOrderSeed}
             deliveryMethod={deliveryMethod}
             onChangeDeliveryMethod={setDeliveryMethod}
             distanceBand={distanceBand}
             onChangeDistanceBand={setDistanceBand}
+            customOrderSeed={customOrderSeed}
             onClearCart={handleClearCart}
             onNavigate={handleNavigate}
           />
@@ -148,9 +159,12 @@ export default function App() {
         onChangeDeliveryMethod={setDeliveryMethod}
         distanceBand={distanceBand}
         onChangeDistanceBand={setDistanceBand}
-        onProceedToCheckout={() => handleNavigate('checkout')}
+        onProceedToCheckout={() => {
+          setIsCartOpen(false);
+          handleNavigate('checkout');
+        }}
         onExploreShop={() => {
-          setSelectedCategory('all');
+          setIsCartOpen(false);
           handleNavigate('shop');
         }}
       />

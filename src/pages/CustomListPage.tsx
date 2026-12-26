@@ -42,10 +42,7 @@ export const CustomListPage: React.FC<CustomListPageProps> = ({
     setItems((prev) => prev.map((item) => (item.id === id ? { ...item, [field]: value } : item)));
   };
 
-  const addItemRow = () => {
-    setItems((prev) => [...prev, createEmptyItem()]);
-  };
-
+  const addItemRow = () => setItems((prev) => [...prev, createEmptyItem()]);
   const removeItemRow = (id: string) => {
     setItems((prev) => (prev.length > 1 ? prev.filter((item) => item.id !== id) : prev));
   };
@@ -64,14 +61,13 @@ export const CustomListPage: React.FC<CustomListPageProps> = ({
       return;
     }
 
-    // Illustrative estimate for prototype demonstration only (₦3,500 indicative baseline per line item)
     const illustrativeSubtotal = validItems.length * 4500;
     const serviceFee = illustrativeSubtotal < 10000 ? 500 : illustrativeSubtotal <= 25000 ? 1000 : 1500;
     const deliveryFee = deliveryMethod === 'scheduled' ? 1000 : 1500;
     const estimatedTotal = illustrativeSubtotal + serviceFee + deliveryFee;
     const depositAmount = Math.round(estimatedTotal * DEPOSIT_RATE);
 
-    const order: SubmittedCustomOrder = {
+    setSubmitted({
       reference: `FL-LIST-${Math.floor(1000 + Math.random() * 9000)}`,
       items: validItems,
       customer: {
@@ -89,9 +85,7 @@ export const CustomListPage: React.FC<CustomListPageProps> = ({
         month: 'short',
         year: 'numeric',
       }),
-    };
-
-    setSubmitted(order);
+    });
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -106,7 +100,7 @@ export const CustomListPage: React.FC<CustomListPageProps> = ({
     return (
       <div className="min-h-screen bg-[#F4EFE3] py-14 sm:py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-xl border border-[#26332D]/12 bg-white p-8 sm:p-10">
+          <div className="rounded-xl border border-[#C8A45D]/40 bg-white p-8 sm:p-10">
             <div className="flex items-center gap-3 text-[#0C2D22]">
               <CheckCircle2 className="h-7 w-7 text-[#C8A45D]" aria-hidden="true" />
               <div>
@@ -134,9 +128,7 @@ export const CustomListPage: React.FC<CustomListPageProps> = ({
                   <li key={item.id} className="flex items-start justify-between gap-4">
                     <div>
                       <span className="font-medium text-[#26332D]">{item.name}</span>
-                      {item.notes && (
-                        <p className="text-xs text-[#54635C]">Note: {item.notes}</p>
-                      )}
+                      {item.notes && <p className="text-xs text-[#54635C]">Note: {item.notes}</p>}
                     </div>
                     <span className="font-mono text-xs text-[#0C2D22] shrink-0 tabular-nums">
                       {item.quantity} {item.unit}
@@ -144,23 +136,6 @@ export const CustomListPage: React.FC<CustomListPageProps> = ({
                   </li>
                 ))}
               </ul>
-            </div>
-
-            <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 text-sm">
-              <div>
-                <p className="text-xs text-[#54635C]">Delivery preference</p>
-                <p className="font-medium text-[#0C2D22]">
-                  {submitted.deliveryMethod === 'scheduled'
-                    ? 'Scheduled Neighbourhood Batch'
-                    : 'On-Demand Delivery'}
-                </p>
-              </div>
-              <div>
-                <p className="text-xs text-[#54635C]">Contact &amp; address</p>
-                <p className="font-medium text-[#0C2D22]">
-                  {submitted.customer.phone} · {submitted.customer.address}
-                </p>
-              </div>
             </div>
 
             <div className="mt-6 rounded-lg bg-[#F4EFE3] p-5 space-y-1.5 text-sm">
@@ -185,7 +160,7 @@ export const CustomListPage: React.FC<CustomListPageProps> = ({
               <button
                 type="button"
                 onClick={() => onStartDemoFromCustomOrder(submitted)}
-                className="inline-flex items-center gap-2 rounded-md bg-[#0C2D22] px-5 py-3 text-sm font-medium text-[#F4EFE3] hover:bg-[#071D16] transition-colors"
+                className="btn-luxury-gold inline-flex items-center gap-2 rounded-md px-5 py-3 text-sm font-semibold transition-all"
               >
                 <span>Simulate Deposit &amp; TrustCheck Flow</span>
                 <ArrowRight className="h-4 w-4" />
@@ -231,7 +206,6 @@ export const CustomListPage: React.FC<CustomListPageProps> = ({
         </div>
 
         <form onSubmit={handleSubmit} className="mt-10 space-y-8" noValidate>
-          {/* List items section */}
           <section className="rounded-xl border border-[#26332D]/12 bg-white p-6 sm:p-8">
             <div className="flex items-center justify-between border-b border-[#26332D]/10 pb-4">
               <h2 className="font-serif-display text-xl font-semibold text-[#0C2D22]">
@@ -313,7 +287,6 @@ export const CustomListPage: React.FC<CustomListPageProps> = ({
             </div>
           </section>
 
-          {/* Delivery details */}
           <section className="rounded-xl border border-[#26332D]/12 bg-white p-6 sm:p-8 space-y-5">
             <h2 className="font-serif-display text-xl font-semibold text-[#0C2D22] border-b border-[#26332D]/10 pb-4">
               2. Delivery &amp; Contact Details
@@ -390,12 +363,12 @@ export const CustomListPage: React.FC<CustomListPageProps> = ({
                   onClick={() => setDeliveryMethod('scheduled')}
                   className={`rounded-lg border p-4 text-left transition-colors ${
                     deliveryMethod === 'scheduled'
-                      ? 'border-[#0C2D22] bg-[#0C2D22] text-[#F4EFE3]'
-                      : 'border-[#26332D]/15 bg-[#F4EFE3]/50 text-[#26332D] hover:border-[#0C2D22]/50'
+                      ? 'border-[#C8A45D] bg-[#0C2D22] text-[#F4EFE3]'
+                      : 'border-[#26332D]/15 bg-[#F4EFE3]/50 text-[#26332D] hover:border-[#C8A45D]'
                   }`}
                 >
                   <span className="block text-sm font-semibold">Scheduled Batch Delivery</span>
-                  <span className={`mt-1 block text-xs ${deliveryMethod === 'scheduled' ? 'text-[#F4EFE3]/80' : 'text-[#54635C]'}`}>
+                  <span className={`mt-1 block text-xs ${deliveryMethod === 'scheduled' ? 'text-[#DEC07E]' : 'text-[#54635C]'}`}>
                     Grouped with nearby neighbourhood orders when available
                   </span>
                 </button>
@@ -404,12 +377,12 @@ export const CustomListPage: React.FC<CustomListPageProps> = ({
                   onClick={() => setDeliveryMethod('on-demand')}
                   className={`rounded-lg border p-4 text-left transition-colors ${
                     deliveryMethod === 'on-demand'
-                      ? 'border-[#0C2D22] bg-[#0C2D22] text-[#F4EFE3]'
-                      : 'border-[#26332D]/15 bg-[#F4EFE3]/50 text-[#26332D] hover:border-[#0C2D22]/50'
+                      ? 'border-[#C8A45D] bg-[#0C2D22] text-[#F4EFE3]'
+                      : 'border-[#26332D]/15 bg-[#F4EFE3]/50 text-[#26332D] hover:border-[#C8A45D]'
                   }`}
                 >
                   <span className="block text-sm font-semibold">On-Demand Delivery</span>
-                  <span className={`mt-1 block text-xs ${deliveryMethod === 'on-demand' ? 'text-[#F4EFE3]/80' : 'text-[#54635C]'}`}>
+                  <span className={`mt-1 block text-xs ${deliveryMethod === 'on-demand' ? 'text-[#DEC07E]' : 'text-[#54635C]'}`}>
                     Direct dispatch subject to availability
                   </span>
                 </button>
@@ -450,7 +423,7 @@ export const CustomListPage: React.FC<CustomListPageProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 rounded-md bg-[#0C2D22] px-6 py-3 text-sm font-medium text-[#F4EFE3] hover:bg-[#071D16] transition-colors min-h-[44px]"
+                  className="btn-luxury-gold inline-flex items-center gap-2 rounded-md px-6 py-3 text-sm font-semibold transition-all min-h-[44px]"
                 >
                   <span>Submit Custom List</span>
                   <ArrowRight className="h-4 w-4" />
