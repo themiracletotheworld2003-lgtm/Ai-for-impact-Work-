@@ -1,0 +1,6 @@
+{
+  "name": "Faith Line Groceries",
+  "description": "Competition website prototype for Faith Line Groceries — a grocery procurement and delivery service concept in Port Harcourt, Nigeria featuring FL TrustCheck, FL FreshPack, and Neighbourhood Batch Delivery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
